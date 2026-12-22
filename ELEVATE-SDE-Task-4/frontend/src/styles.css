@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@theme { --font-sans: Manrope, system-ui, sans-serif; --font-display: "Bricolage Grotesque", system-ui, sans-serif; --color-ink: #243447; }
+@utility glass { border: 1px solid rgb(255 255 255 / .7); background: rgb(255 255 255 / .45); backdrop-filter: blur(22px) saturate(160%); box-shadow: 0 20px 50px rgb(12 74 110 / .15), inset 0 1px 0 rgb(255 255 255 / .8); }
+@utility grad { background-image: linear-gradient(100deg, #476f95, #467a8a, #447c76); }
+
+@layer base {
+  body { @apply min-h-screen font-sans text-ink antialiased;
+    background: radial-gradient(circle at 8% 12%, #dbeafe, transparent 38%), radial-gradient(circle at 92% 18%, #d5f0ec, transparent 36%),
+      radial-gradient(circle at 75% 95%, #e0e7f5, transparent 40%), radial-gradient(circle at 15% 90%, #ddf1f5, transparent 38%), #f8fafc;
+    background-attachment: fixed; }
+  h1 { @apply font-display text-3xl font-extrabold tracking-tight; }
+  h2 { @apply font-semibold text-sky-900/70; }
+  input:not([type=radio]), select { @apply w-full rounded-2xl border border-white bg-white/60 px-4 py-3 font-medium outline-none focus:bg-white focus:ring-4 focus:ring-sky-400/40; }
+  input[type=radio] { @apply accent-sky-600; }
+  label, legend { @apply grid gap-1.5 text-sm font-semibold; }
+  legend { @apply mb-2; }
+  table { @apply w-full; }
+  th { @apply px-4 py-4 text-left text-xs font-bold whitespace-nowrap text-sky-900/60; }
+  td { @apply border-t border-white/80 px-4 py-4 text-sm whitespace-nowrap; }
+  tbody tr:hover { @apply bg-white/50; }
+  button { @apply mr-2 cursor-pointer rounded-full grad px-4 py-1.5 text-sm font-bold text-white transition hover:brightness-110 disabled:cursor-default disabled:opacity-30; }
+}
+@layer components {
+  .topbar { @apply glass sticky top-3 z-10 mx-auto mt-3 flex w-[calc(100%-2rem)] max-w-5xl flex-wrap items-center justify-between gap-3 rounded-full px-6 py-3; }
+  .brand { @apply flex items-center gap-2 font-display text-xl font-extrabold; }
+  .topbar nav { @apply flex items-center gap-6 text-sm font-semibold; }
+  .topbar button { @apply mr-0; }
+
+  .home { @apply mx-auto grid max-w-5xl justify-items-center px-6 py-20 text-center; }
+  .home h1 { @apply grad bg-clip-text text-7xl text-transparent sm:text-9xl; }
+  .home p { @apply mt-3 text-xl font-medium text-sky-950/70; }
+  .home nav { @apply mt-12 grid w-full gap-5 sm:grid-cols-3; }
+  .home nav a { @apply glass grid justify-items-center gap-4 rounded-3xl px-5 py-10 text-lg font-bold transition hover:-translate-y-2 hover:bg-white/70; }
+  .home nav svg { @apply box-content size-7 rounded-2xl grad p-4 text-white shadow-lg shadow-slate-400/25; }
+  .art { @apply hidden; }
+
+  .page { @apply glass mx-auto my-12 grid w-[calc(100%-2rem)] max-w-md gap-5 rounded-[2rem] p-8; }
+  .page > h1 { @apply text-center; }
+  form { @apply grid gap-4; }
+  .btn { @apply mr-0 rounded-2xl grad px-5 py-3.5 text-base font-bold text-white shadow-lg shadow-slate-400/25; }
+  .radio { @apply mr-2 inline-flex items-center gap-2 rounded-full border border-white bg-white/50 px-4 py-2 has-checked:border-sky-500 has-checked:bg-sky-100; }
+  .danger { @apply bg-none bg-rose-100 text-rose-700 hover:bg-rose-200; }
+  .error { @apply mt-1 block text-sm font-semibold text-rose-700; }
+  .success { @apply rounded-2xl border border-white bg-emerald-100/80 p-5 text-emerald-900; }
+  .fail { @apply rounded-2xl border border-white bg-rose-100/80 p-5 text-rose-800; }
+  .card { @apply grid divide-y divide-white rounded-2xl border border-white bg-white/50 px-5; }
+  .card div { @apply flex justify-between gap-4 py-3; }
+  .card dt { @apply text-sky-900/60; }
+  .card dd { @apply font-bold; }
+  .badge { @apply inline-block rounded-full px-3 py-1 text-xs font-bold; }
+  .Approved, .Valid { @apply bg-emerald-200/80 text-emerald-900; }
+  .Pending { @apply bg-amber-200/80 text-amber-900; }
+  .Rejected, .Revoked, .NotFound { @apply bg-rose-200/80 text-rose-900; }
+
+  .dash { @apply mx-auto grid max-w-6xl gap-6 px-4 py-12; }
+  .dashhead { @apply flex flex-wrap items-end justify-between gap-4; }
+  .tabs { @apply glass flex gap-1 rounded-full p-1.5 text-sm font-bold; }
+  .tabs a { @apply rounded-full px-5 py-2; }
+  .tabs a.active { @apply grad text-white; }
+  .scroll { @apply glass overflow-x-auto rounded-3xl p-2; }
+}

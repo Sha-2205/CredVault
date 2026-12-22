@@ -1,0 +1,4 @@
+{"name":"elevate-sde-task-4","version":"1.0.0","private":true,
+"scripts":{"install:all":"npm install && npm install --prefix backend && npm install --prefix frontend",
+"dev":"concurrently -n api,web -c blue,green \"npm start --prefix backend\" \"npm run dev --prefix frontend\""},
+"devDependencies":{"concurrently":"9.1.2"}}
